@@ -1,0 +1,25 @@
+
+name: CI
+
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Runs a set of commands using the runners 
+      - name: Build image 
+        run: |
+          docker build -t dkflora/project .
+          docker Push image
+          docker login -u dkflora -p ${{ secrets.REGISTRY_PASSW}}
+          docker push dkflora/project
