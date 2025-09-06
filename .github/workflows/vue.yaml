@@ -20,6 +20,6 @@ jobs:
       - name: Build image 
         run: |
           docker build -t dkflora/project .
-          docker Push image
+          
           docker login -u dkflora -p ${{ secrets.REGISTRY_PASSW}}
           docker push dkflora/project
